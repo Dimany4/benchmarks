@@ -22,7 +22,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 type empty struct{}

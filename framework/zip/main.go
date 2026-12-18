@@ -22,7 +22,7 @@ import (
 
 	rec "github.com/hanzoai/benchmarks/framework/zip/record"
 	"github.com/valyala/fasthttp"
-	"github.com/zap-proto/zip"
+	"zap-proto.io/zip"
 )
 
 func main() {
@@ -38,11 +38,11 @@ func main() {
 		// zip is ZAP-native: a bare addr binds the ZAP binary transport; "http://"
 		// binds fasthttp HTTP. Same handler either way — only the wire differs.
 		app := zip.New(zip.Config{ServerHeader: "-"})
-		app.Get("/health", func(c *zip.Ctx) error { return c.String(200, "ok") })
+		app.Raw("GET", "/health", func(c *zip.Ctx) error { return c.String(200, "ok") })
 
 		if *scenario == "rpc" {
 			h, desc := rpcHandler(*transport, *jsonLib)
-			app.Post("/rpc", h)
+			app.Raw("POST", "/rpc", h)
 			log.Printf("rpc handler: %s", desc)
 		}
 

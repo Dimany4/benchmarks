@@ -28,7 +28,7 @@ import (
 	"encoding/json"
 
 	goccy "github.com/goccy/go-json"
-	zap "github.com/zap-proto/go"
+	zap "zap-proto.io/go"
 )
 
 // ---- The record: fixed sample values shared by every path ----

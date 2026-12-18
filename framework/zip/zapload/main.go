@@ -24,7 +24,7 @@ import (
 
 	rec "github.com/hanzoai/benchmarks/framework/zip/record"
 	"github.com/valyala/fasthttp"
-	zaphttp "github.com/zap-proto/http"
+	zaphttp "zap-proto.io/http"
 )
 
 func main() {
