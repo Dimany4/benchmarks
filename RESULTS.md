@@ -1,4 +1,45 @@
-# ZAP Protocol Benchmark Results
+# Hanzo Cloud & ZAP Protocol Benchmark Results
+
+- **Interactive Benchmark Portal:** <https://hanzo.ai/benchmarks>
+- **18-Page Whitepaper (PDF):** <https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf>
+
+---
+
+## Real-World Systems Benchmarks (`2026-12-19 UTC` — Cross-Host Switched LAN)
+
+### 1. Hanzo Vertical Agentic Cloud (8 Pods, ZAP-Native) vs. 11-Container DIY OSS Stack
+
+Full dataset & per-layer breakdown: **[`cloud/vertical-stack-vs-oss/README.md`](cloud/vertical-stack-vs-oss/README.md)** · Interactive sheet: <https://hanzo.ai/benchmarks/vertical-cloud-vs-oss>
+
+Single `56 vCPU / 62 GiB` bare-metal x86_64 server, driven cross-host over switched LAN (`6,920` verified 8-layer turns, `442,880` verified SSE chunks, `907.0 MB` S3 bytes, `0` errors on both stacks; DIY OSS = Envoy + Keycloak + OpenFGA + Valkey + MinIO + Vault + LiteLLM + PG17 + NATS + ClickHouse + OTel):
+
+| Metric | 11-Container DIY OSS Stack | **Hanzo Vertical ZAP Cloud (8 Pods)** | Measured Advantage |
+|---|---:|---:|---:|
+| Idle RAM (`kubectl top`) | `5,313 MiB` (`5.19 GiB`) | **`818 MiB` (`0.80 GiB`)** | **`6.50×` lower idle RAM** |
+| Throughput Efficiency (Steady TPS / Mean GiB) | `5.49 TPS / GiB` | **`27.47 TPS / GiB`** | **`5.00×` higher TPS / GiB** |
+| All-8-Layers `C=8` (TPS / p50 / p99) | `21.24` / `165.5 ms` / `4,048 ms` | **`51.51`** / **`129.6 ms`** / **`371.1 ms`** | **`2.43×` TPS · `10.91×` lower p99** |
+| All-8-Layers `C=24` (Steady TPS / p50 / p95) | `30.95` mean / `597.8 ms` / `2,895 ms` | **`68.27` mean (`90.9` steady)** / **`228.1 ms`** / **`519.3 ms`** | **`2.21×` mean (`2.9×` steady) · `5.57×` lower p95** |
+| AI Streaming Gateway (`L6b`, 64 SSE chunks) | `108.2–1,563.7 ms` p50 | **`31.8–469.1 ms` p50** | **`3.28×–5.39×` faster AI streaming** |
+| 20-Turn Control-Plane Tax (`C=1` / `C=100`) | `15.84 ms` / `192.40 ms` (HTTP) · `15.37` / `176.18 ms` (gRPC) | **`2.72 ms` / `43.92 ms`** | **`4.31×–5.83×` faster · `17.6×–19.0×` less heap** |
+| 4-Vector Security Red-Team Audit | `0 / 4 PASS` (LiteLLM `12×` OOMKill @ `2 GiB`) | **`4 / 4 PASS`** (`mlockall`, PQ TLS 1.3, default-deny egress) | **Full zero-trust secretless & PQ** |
+
+### 2. Hanzo ZAP-Native Control & AI Streaming (`zap-proto.io/go v1.9.9` Pure-PQ mTLS 1.3) vs. gRPC Service Mesh & HTTP/1.1 JSON/SSE
+
+Full dataset & Student-t 95% CI tables: **[`transport/zap-v199-crossnode/README.md`](transport/zap-v199-crossnode/README.md)** · Interactive sheet: <https://hanzo.ai/benchmarks/zap-pure-pq-transport>
+
+Cross-node switched LAN (`ARM64 → x86_64`, `GOMAXPROCS=4`, `5` trials ± `95% CI`, `ML-KEM-1024 + ML-DSA-65`, `6/6` PQ gate):
+
+| Workload | **ZAP `v1.9.9` (Pure-PQ mTLS 1.3)** | gRPC + Protobuf (H2 + TLS 1.3) | HTTP/1.1 + JSON/SSE (TLS 1.3) | Key Win |
+|---|---:|---:|---:|---|
+| AI Token Stream `C=256` (`256` tok/stream) | **`2,428,165 tok/s`** · **`13.99 ms` TTFT** | `681,200 tok/s` · `85.90 ms` TTFT | `403,872 tok/s` · `109.54 ms` TTFT | **`3.56×` vs gRPC · `6.01×` vs SSE · `6.14×` faster TTFT** |
+| AI Stream `C=256` Server Heap / GC (per 1M tok) | **`2.1 MB`** · **`0.0 µs` GC** | `239.9 MB` · `3.92 ms` GC | `129.9 MB` · `0.84 ms` GC | **`114×` less server heap · `0 µs` GC** |
+| Unary `64 B` `C=128` (RPS / p99.9) | **`79,850 RPS`** · **`4.19 ms` p99.9** | `52,911 RPS` · `38.4 ms` p99.9 | `44,719 RPS` · `15.3 ms` p99.9 | **`1.51×` RPS · `9.16×` lower p99.9** |
+| Unary `64 KB` `C=128` (MB/s / p99) | **`199.8 MB/s`** · **`89.6 ms` p99** | `95.2 MB/s` · `263 ms` p99 | `116.9 MB/s` · `343 ms` p99 | **`2.10×` vs gRPC · `2.94×` lower p99 · `0 µs` GC** |
+| Open-Loop `64 B` `40k RPS` (p50 / GC) | **`1.41 ms`** (`39,298` achieved, `0` drop) · **`0.19 ms` GC** | `1.64 ms` (`39,142` achieved, `0` drop) · `20.32 ms` GC | *(below 40k cap)* | **Beats gRPC p50 · `107×` lower GC pause** |
+
+---
+
+## Historical ZAP Serialization Microbenchmarks (`2026-01-26`)
 
 **Test Date**: 2026-01-26
 **Platform**: macOS (Apple M1 Max)
