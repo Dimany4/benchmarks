@@ -83,3 +83,11 @@ is what an agent running beside the server on a laptop actually pays.
 A design where the agent-facing transport cost materially more than the REST one
 would be a design that quietly penalises agents, and three rows within 30
 microseconds is what says it does not.
+
+## Cross-Node Switched LAN Benchmarks (`zap-proto.io/go v1.9.9` Pure-PQ mTLS 1.3)
+
+For real physical cross-node switched LAN measurements comparing **Hanzo ZAP-Native Control & AI Streaming (`v1.9.9`, Pure-PQ mTLS 1.3 `ML-KEM-1024 + ML-DSA-65`)** against **gRPC + Protobuf (HTTP/2 + TLS 1.3)** and **HTTP/1.1 + JSON/SSE (TLS 1.3)** (`2.43M tok/s` at `C=256`, `3.56×` vs gRPC, `6.01×` vs SSE, `6.14×` faster TTFT, `114×` less server heap, `0 µs` GC, `79.8k RPS` unary `64 B C=128`), see:
+
+- **[`transport/zap-v199-crossnode/README.md`](zap-v199-crossnode/README.md)** & raw JSON dataset [`sota-zap-v199-crossnode-streaming-bench.json`](zap-v199-crossnode/sota-zap-v199-crossnode-streaming-bench.json)
+- Interactive benchmark sheet: <https://hanzo.ai/benchmarks/zap-pure-pq-transport>
+- 18-page technical whitepaper: <https://papers.hanzo.ai/pdfs/hanzo-vertical-agentic-cloud.pdf>
