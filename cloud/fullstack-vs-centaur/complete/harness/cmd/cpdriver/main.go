@@ -256,15 +256,15 @@ func main() {
 	}
 
 	type concResult struct {
-		Concurrency int     `json:"concurrency"`
-		OpsPerSec   CI      `json:"ops_per_sec"`
-		P50Ms       CI      `json:"p50_ms"`
-		P95Ms       CI      `json:"p95_ms"`
-		P99Ms       CI      `json:"p99_ms"`
-		P999Ms      CI      `json:"p999_ms"`
-		TotalOK     int64   `json:"total_ok"`
-		TotalErr    int64   `json:"total_err"`
-		SampleErr   string  `json:"sample_err,omitempty"`
+		Concurrency int    `json:"concurrency"`
+		OpsPerSec   CI     `json:"ops_per_sec"`
+		P50Ms       CI     `json:"p50_ms"`
+		P95Ms       CI     `json:"p95_ms"`
+		P99Ms       CI     `json:"p99_ms"`
+		P999Ms      CI     `json:"p999_ms"`
+		TotalOK     int64  `json:"total_ok"`
+		TotalErr    int64  `json:"total_err"`
+		SampleErr   string `json:"sample_err,omitempty"`
 	}
 
 	var results []concResult
